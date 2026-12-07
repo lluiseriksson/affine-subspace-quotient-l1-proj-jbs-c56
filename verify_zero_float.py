@@ -78,6 +78,7 @@ def check_f3_stability_c56(
     # c = d + 1 (non-trans H(v) + 1-line Matching Pair-Hit):
     assert rm_ub * M_max / 3 < c_lb
     pp = Fraction(3**d_min - 1, 3 * (3 ** (d_min + 1) - 1))
+    assert Fraction(2, 3) * sig_lb * M_max < 1  # Uniform for ALL d >= d_min since p_pair(d) < 1/9
     assert 6 * pp * sig_lb * M_max < 1
     assert M_max / 3 - pp * (sig_lb * M_max * M_max - 1) < c_lb
     # c = d: 3-bucket quadratic q_3(s) = 3 s^2 - 2 s + eta0 < 0 at s_lo, s_hi

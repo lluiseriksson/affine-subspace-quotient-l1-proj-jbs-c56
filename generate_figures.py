@@ -48,10 +48,8 @@ ax.bar(x - w/2, c55_v, width=w, color="#8fa8bf", edgecolor="#2b3a4a", linewidth=
 ax.bar(x + w/2, c56_v, width=w, color="#1f4e79", edgecolor="#1a1a1a", linewidth=0.8, label="Cycle 56 (new)")
 
 for i, (val, g) in enumerate(zip(c56_v, gains)):
-    if i == 0:
-        ax.text(i + w/2, 0.231, g, ha="center", va="bottom", fontsize=7.1, fontweight="bold", color="#1a1a1a", zorder=6)
-    elif i == 1:
-        ax.text(i + w/2, val + 0.004, g, ha="center", va="bottom", fontsize=7.1, fontweight="bold", color="#1a1a1a", zorder=6)
+    if i in (0, 1):
+        ax.text(i + w/2, 0.232, g, ha="center", va="bottom", fontsize=7.1, fontweight="bold", color="#1a1a1a", zorder=6)
     else:
         ax.text(i + w/2, val + 0.012, g, ha="center", va="bottom", fontsize=7.2, fontweight="bold", color="#1a1a1a", zorder=6)
 

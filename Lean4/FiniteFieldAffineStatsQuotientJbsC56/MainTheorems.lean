@@ -825,6 +825,7 @@ def checkF3StabilityC56 (dMin : Nat) (cLb eta0 discLb mMax missCd sLo sHi alpha0
   qLt (qAdd missCd (qMul ⟨3, 2⟩ rmUb)) cLb &&
   qLt (qDiv ⟨1, 1⟩ (qMul ⟨9, 1⟩ sigLb)) cLb &&
   qLt (qDiv (qMul rmUb mMax) ⟨3, 1⟩) cLb &&
+  qLt (qMul ⟨2, 3⟩ (qMul sigLb mMax)) ⟨1, 1⟩ &&
   qLt (qMul (qMul ⟨6, 1⟩ pp) (qMul sigLb mMax)) ⟨1, 1⟩ &&
   qLt (qSub (qDiv mMax ⟨3, 1⟩) (qMul pp (qSub (qMul sigLb (qMul mMax mMax)) ⟨1, 1⟩))) cLb &&
   qLt (q3Eval sLo) ⟨0, 1⟩ && qLt (q3Eval sHi) ⟨0, 1⟩ &&

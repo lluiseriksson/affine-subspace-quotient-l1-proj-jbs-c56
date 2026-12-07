@@ -47,9 +47,9 @@ def indep_1_transverse_second_moment_and_40step_f3_grids() -> None:
         v = Fraction(sum(1 for (x, y) in A if x != 0), 3)
         tot = 0
         for L in trans_lines:
-            xin = 1 if L[0] in A else 0
+            x_out = 0 if L[0] in A else 1
             Y = (1 if L[1] in A else 0) + (1 if L[2] in A else 0)
-            tot += xin * Y * (Y - 1)
+            tot += x_out * Y * (Y - 1)
         exyy1 = Fraction(tot, 9)
         assert exyy1 <= v * v
         if v > 0 and exyy1 / (v * v) > max_rat:
@@ -64,6 +64,7 @@ def indep_1_transverse_second_moment_and_40step_f3_grids() -> None:
         rp = (Fraction(1) + disc_lb) / 2
         rm = (Fraction(1) - disc_lb) / 2
         sig = ((Fraction(1) - eta0) ** 2 - rm) / (Fraction(1) - rm)
+        assert Fraction(2, 3) * sig * M_max < 1  # Uniform for ALL d >= d_min since p_pair(d) < 1/9
         mu_min = rp / (Fraction(1) - s_hi)
         assert mu_min < M_max
         vtx = Fraction(1) / (2 * sig)
@@ -101,7 +102,7 @@ def indep_1_transverse_second_moment_and_40step_f3_grids() -> None:
 
 
 def indep_2_simplex_lifting_and_projected_jbs() -> None:
-    # Verify exact simplex N_1 formulas: N_1(Delta_{r+1} in AG(r, 3)) = (r + 1) * 2^{r - 1},
+    # Verify exact simplex N_1 formulas: N_1(Delta_r in AG(r, 3)) = (r + 1) * 2^{r - 1},
     # and lifting bound N_1 / (3^{r - 4} * 120) for r = 5 (96/360 = 4/15 < 7/24) and r = 6 (224/1080 = 28/135 < 29/120).
     assert Fraction(6 * 2**4, 3 * 120) == Fraction(4, 15) < Fraction(7, 24)
     assert Fraction(7 * 2**5, 9 * 120) == Fraction(28, 135) < Fraction(29, 120)
