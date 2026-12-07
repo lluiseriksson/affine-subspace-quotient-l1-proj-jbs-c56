@@ -1,0 +1,26 @@
+import FiniteFieldAffineStatsQuotientJbsC56
+
+open FiniteFieldAffineStatsQuotientJbsC56
+
+-- Audit all 20 main theorems: must use ONLY core axioms (propext, Quot.sound) or zero axioms.
+-- ZERO sorryAx, ZERO Classical.choice, ZERO Lean.ofReduceBool, ZERO Lean.trustCompiler!
+#print axioms BExpr.norm_eval
+#print axioms bexpr_nonneg_of_norm
+#print axioms OrderedCommRing.norm_evalR
+#print axioms OrderedCommRing.bexpr_nonneg_of_normR
+#print axioms thm1_quotient_l1_bilinear_splitting_and_convex_ring
+#print axioms thm1_f3_transverse_second_moment_512_exhaustive
+#print axioms thm1_f3_d2_eta_206_quotient_l1_verified
+#print axioms thm1_f3_d3_eta_193_quotient_l1_verified
+#print axioms thm2_projected_jbs_4d_and_simplex_lifting_verified
+#print axioms thm2_ag43_free_k6_exact_66_verified
+#print axioms thm2_ag43_free_k7_exact_1995_verified
+#print axioms thm2_ag53_free_k7_and_hasline_k7_exact_verified
+#print axioms thm3_bernstein_cubic_basis_identity_ring
+#print axioms thm3_cubic_tail_monotone_universal_int
+#print axioms thm3_q3_d2_three_sevenths_verified
+#print axioms thm3_q3_d3_eleven_fortieths_verified
+#print axioms thm3_q4_d2_thirteen_fortyeighths_verified
+#print axioms thm3_q4_d3_nine_twentysixths_verified
+#print axioms thm3_q5_d3_thirtyone_fortieths_verified
+#print axioms thm3_universal_thirteen_fortyeighths_and_chain_verified

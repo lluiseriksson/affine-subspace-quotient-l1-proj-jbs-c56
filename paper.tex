@@ -1,0 +1,509 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage[hyphens]{url}
+\usepackage[hidelinks]{hyperref}
+
+\hypersetup{
+  pdftitle={Quotient-Projection Local L1 Stability in Fq-n, F3-n Stability Beyond 1/5 (eta0 = 206/1000, 193/1000), Projected 3D/4D Jamison-Brouwer-Schrijver Cliffs, Exact AG(d+1,3) Spectra for k = 6, 7, Breaking 3/(4 q*q) for All q >= 5, and Universal 13/(48 q*q) Across All q >= 3, d >= 2},
+  pdfauthor={Lluis Eriksson},
+  pdfsubject={Combinatorics}
+}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}{Remark}
+
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Prob}{\mathbb{P}}
+\newcommand{\Aff}{\mathrm{Aff}}
+\newcommand{\AG}{\mathrm{AG}}
+\newcommand{\PG}{\mathrm{PG}}
+\newcommand{\AGL}{\mathrm{AGL}}
+\newcommand{\GL}{\mathrm{GL}}
+
+\title{\textbf{Quotient-Projection Local $L^1$ Stability in $\F_q^n$, $\F_3^n$ Stability Beyond $\frac{1}{5}$ ($\eta_0 = \frac{206}{1000}, \frac{193}{1000}$), Projected $3$D/$4$D Jamison--Brouwer--Schrijver Cliffs, Exact $\AG(d{+}1, 3)$ Spectra for $k = 6, 7$, Breaking $\frac{3}{4 q^2}$ for All $q \ge 5$, and Universal $\frac{13}{48 q^2}$ Across All $q \ge 3, d \ge 2$}}
+\author{Lluis Eriksson\\
+\small Independent Researcher, \"Ostersund, Sweden\\
+\small \texttt{editor@airr.science}}
+\date{December 7, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For a prime power $q = p^e \ge 3$ and integers $n \ge d \ge 1$, let $\lambda^*_q(n, d, 1, A)$ be the fraction of affine $d$-flats $F \subseteq \F_q^n$ with $|F \cap A| = 1$, with asymptotic maximum $\lambda^*_q(d, 1) := \lim_{n \to \infty} \max_{A \subseteq \F_q^n} \lambda^*_q(n, d, 1, A)$ and subspace benchmark $c_q(d, 0) := \prod_{i=1}^d (1 - q^{-i})$. Prior work~\cite{ErikssonQ7_2026,ErikssonQ5D2_2026,ErikssonCubic2026} established exactness $\lambda^*_q(d, 1) = c_q(d, 0)$ for all $q \ge 7, d \ge 2$ and for $(q, d) = (5, 2)$, and introduced the cubic Bernstein--Secant dual engine pushing the five remaining open regimes to normalized gaps $q^2(\frac{q-1}{q} - \lambda^*_q(d, 1))$ of $\frac{3}{8}$ ($q = 3, d = 2$), $\frac{1}{4}$ ($q = 3, d \ge 3$), $\frac{4}{15}$ ($q = 4, d = 2$), $\frac{1}{3}$ ($q = 4, d \ge 3$), and $\frac{13}{19}$ ($q = 5, d \ge 3$), with universal quarter-barrier $\frac{1}{4 q^2}$ across all $q \ge 3, d \ge 2$. Here we shatter that barrier and advance \emph{all five} remaining open regimes simultaneously through three structural breakthroughs:
+\begin{enumerate}[label=\textnormal{(\arabic*)},leftmargin=1.8em,itemsep=2pt]
+  \item \emph{Quotient-Projection Local $L^1$ Stability in $\F_q^n$ and $\F_3^n$ Stability Beyond $\frac{1}{5}$ (Zero $3^{-n}$ Error):} Projecting non-transverse $d$-flats via $\F_q^n / W \cong \F_q^d$ decomposes non-transverse incidence into secant and disjoint fractions $P_{\mathrm{sec}} = \theta(1 - P_{\mathrm{tr}})$ and $P_{\mathrm{disj}} = (1 - \theta)(1 - P_{\mathrm{tr}})$ with $\theta \in [0, 1/q]$. Combined with the exact transverse second-moment bound $\E_{\mathrm{trans}}[Y(Y - 1)] \le v^2$ (zero $q^{-n}$ error) and bilinear cross-term splitting $2 u v \le 2\alpha v_{\max} u + 2(1 - \alpha)u_{\max} v$ certified at all four affine vertices $(\theta, P) \in \{0, 1/q\} \times \{c_{\mathrm{lb}}, 1\}$, this enlarges the exact local uniqueness basin on $\F_3^n$ dramatically, lifting global finite-$n$ stability on $\F_3^n$ to $\eta_0 = \frac{206}{1000} > \frac{1}{5}$ at $d = 2$ ($+31.2\%$ over~\cite{ErikssonCubic2026}, using the exact $c = 1 < 2$ miss bound $\Prob[F \cap V = \emptyset] < \frac{2}{27}$) and $\eta_0 = \frac{193}{1000}$ for \emph{all} $d \ge 3$ ($+78.7\%$ over~\cite{ErikssonCubic2026}).
+  \item \emph{Universal Projected $r$-D Jamison--Brouwer--Schrijver Cliffs ($\forall q \ge 3, d \ge 3$) and Exact $\AG(d{+}1, 3)$ Hyperplane Spectra for $k = 6, 7$:} Averaging over all $(d + 1 - r)$-subspaces $L \le \F_q^{d+1}$ lifts Jamison--Brouwer--Schrijver~\cite{Jamison1977,BrouwerSchrijver1978} unconditionally to all $d \ge d_0$: $p_0(S) \ge \max_{1 \le r \le d_0 + 1} \frac{\max(0, r(q-1)+1-k)}{q(q^r - 1)/(q - 1)}$ (giving $p_0(S) \ge \frac{3}{155}$ at $q = 5, d \ge 3, k = 10$ and boosting $\mathrm{drop}(5, 10, d \ge 3)$ from $\frac{1}{5}$ to $\frac{37}{155}$). For $q = 3$ and all $d \ge 3$, exact affine-span lifting $p_1^{\AG(d+1, 3)}(S) \le \frac{N_1^{\AG(r, 3)}(S)}{3^{r-4}\cdot 120}$ combined with complete kernel enumerations in $\AG(4, 3)$ ($66$, $1{,}995$, and $75$ extensions) and $\AG(5, 3)$ ($222$ extensions plus the unique $5$D has-line $7$-set) proves exact cliffs $\mathrm{drop}_{\mathrm{free}}(3, 6, d \ge 3) \ge \frac{3}{8}$ ($+73.1\%$), $\mathrm{drop}_{\mathrm{free}}(3, 7, d \ge 3) \ge \frac{17}{40}$ ($+91.3\%$), and $\mathrm{drop}_{\mathrm{has}}(3, 7, d \ge 3) \ge \frac{47}{120}$ ($+62.1\%$).
+  \item \emph{Five Simultaneous Frontier Surges, Breaking $\frac{3}{4 q^2}$ for All $q \ge 5$, and Universal $\frac{13}{48 q^2}$ Across All $q \ge 3, d \ge 2$:} Feeding Theorems~1--2 into $21$ piecewise Bernstein--Secant cubic dual certificates proves
+  \[
+  \begin{aligned}
+    \lambda^*_3(2, 1) &\le \frac{2}{3} - \frac{3}{7 \cdot 3^2} = \frac{13}{21}, &\qquad
+    \sup_{d \ge 3}\lambda^*_3(d, 1) &\le \frac{2}{3} - \frac{11}{40 \cdot 3^2} = \frac{229}{360}, \\
+    \lambda^*_4(2, 1) &\le \frac{3}{4} - \frac{13}{48 \cdot 4^2} = \frac{563}{768}, &\qquad
+    \sup_{d \ge 3}\lambda^*_4(d, 1) &\le \frac{3}{4} - \frac{9}{26 \cdot 4^2} = \frac{303}{416}, \\
+    \sup_{d \ge 3}\lambda^*_5(d, 1) &\le \frac{4}{5} - \frac{31}{40 \cdot 5^2} = \frac{769}{1000}. &&
+  \end{aligned}
+  \]
+  Hence $(q = 3, d = 2)$ breaks $\frac{2}{5 q^2}$ and $\frac{3}{7 q^2}$ (closing $64.29\%$ of the exact $c_3(2, 0)$ gap), $q \ge 5$ shatters $\frac{3}{4 q^2}$ across all $d \ge 2$ (closing $81.27\%$ of $c_5(3, 0)$ and $96.88\%$ of $c_5(2, 0)$), $q = 3$ overtakes $q = 4$ across all $d \ge 2$, and the zero-exception universal bound across \emph{all} prime powers $q \ge 3, d \ge 2$ climbs $+8.33\%$ from $\frac{1}{4 q^2}$ to $\frac{13}{48 q^2}$.
+\end{enumerate}
+All $20$ formally audited theorems in Table~\ref{tab:lean_audit} are verified in zero-dependency Lean~4.31.0 (\texttt{0 sorry}, \texttt{0 warnings}, \texttt{0 Classical.choice}, \texttt{0 Lean.ofReduceBool}), while all finite-geometry and probabilistic reductions are proved in full in the text and independently cross-checked by dual AST-audited zero-float stdlib Python verifiers.
+\end{abstract}
+
+% ============================================================================
+\section{Introduction and Main Results}
+\label{sec:intro}
+
+For a prime power $q = p^e \ge 3$ and integers $n \ge d \ge 1$, let $\Aff_q(n, d)$ denote the family of $d$-dimensional affine subspaces ($d$-flats) of $\F_q^n$. For $A \subseteq \F_q^n$, define
+\[
+  \lambda^*_q(n, d, 1, A) := \frac{\bigl|\{F \in \Aff_q(n, d) : |F \cap A| = 1\}\bigr|}{|\Aff_q(n, d)|},
+  \qquad
+  \lambda^*_q(d, 1) := \lim_{n \to \infty} \max_{A \subseteq \F_q^n} \lambda^*_q(n, d, 1, A).
+\]
+A codimension-$d$ affine subspace $V \subseteq \F_q^n$ achieves $\lambda^*_q(n, d, 1, V) = p_1(n, d)$, where
+\[
+  p_1(n, d) := \frac{c_q(d, 0)}{\prod_{j=0}^{d-1}(1 - q^{-(n - j)})} \longrightarrow c_q(d, 0) := \prod_{i=1}^d \bigl(1 - q^{-i}\bigr)
+  \qquad (n \to \infty),
+\]
+against the Bose--Burton ceiling $\lambda^*_q(d, 1) \le \frac{q-1}{q}$~\cite{BoseBurton1966}. Prior work~\cite{ErikssonCoprime2026,ErikssonExact2026,ErikssonSharp2026,ErikssonClosure2026,ErikssonConic2026,ErikssonFactor1_2026,ErikssonQ13_2026,ErikssonQ9_2026,ErikssonQ8_2026,ErikssonQ7_2026,ErikssonQ45_2026,ErikssonQ5D2_2026,ErikssonF4Spectral2026,ErikssonCubic2026} resolved $\lambda^*_q(d, 1) = c_q(d, 0)$ exactly for all $q \ge 7, d \ge 2$ and for $(q, d) = (5, 2)$, and introduced in~\cite{ErikssonCubic2026} the cubic Bernstein--Secant dual engine that lifted the five remaining open regimes to normalized gaps $\frac{3}{8}$ ($q = 3, d = 2$), $\frac{1}{4}$ ($q = 3, d \ge 3$), $\frac{4}{15}$ ($q = 4, d = 2$), $\frac{1}{3}$ ($q = 4, d \ge 3$), and $\frac{13}{19}$ ($q = 5, d \ge 3$), breaking the quarter-barrier $\frac{1}{4 q^2}$ universally across all $q \ge 3, d \ge 2$.
+
+Three distinct structural bottlenecks remained in~\cite{ErikssonCubic2026}:
+\begin{enumerate}[label=\textnormal{(\roman*)},leftmargin=1.8em,itemsep=1pt]
+  \item On $\F_3^n$, the local $L^1$ uniqueness basin $\Delta_1(A, V) < \frac{3}{2}(2 c_{\mathrm{lb}} - 1)$ of~\cite[Theorem~2]{ErikssonSharp2026} treated \emph{all} non-transverse $d$-flats with the worst-case secant factor $\frac{q}{q-1} = \frac{3}{2}$ and discarded negative transverse collisions, capping $\eta_0$ at $\frac{157}{1000}$ ($d = 2$) and $\frac{108}{1000}$ ($d \ge 3$)---well below the $\frac{2}{9}$ ternary closure ceiling.
+  \item For $d \ge 3$, the JBS empty-hyperplane lower bound $p_0(S)$ only used $1$D and $2$D projections ($b_1, b_2$), omitting $3$D and $4$D projections ($b_3, b_4$), while for $(q = 3, d \ge 3)$ no exact $\AG(d + 1, 3)$ hyperplane spectra were known at the critical dual contact sizes $k = 6, 7$.
+  \item Because of (i) and (ii), $q = 3, d \ge 3$ stalled at $\frac{1}{4 q^2}$, $q = 4$ stalled at $\frac{4}{15 q^2}$ ($d = 2$) and $\frac{1}{3 q^2}$ ($d \ge 3$), and $q = 5, d \ge 3$ stalled at $\frac{13}{19 q^2}$ below $\frac{3}{4 q^2}$.
+\end{enumerate}
+In this paper we remove all three bottlenecks simultaneously, establishing Theorems~\ref{thm:quotient_l1}--\ref{thm:bounds}.
+
+\subsection{Statements of the Main Theorems}
+
+For nonempty $A \subseteq \F_q^n$ of density $\alpha := |A|/q^n$, write $\mu_{\mathrm{line}}(A) := |\{L \in \Aff_q(n, 1) : L \subseteq A\}|/|\Aff_q(n, 1)|$, $B := \{(x, y) \in A^2 : x \neq y,\ \ell(x, y) \not\subseteq A\}$, and $p_{\mathrm{tr}}(v) := |\{x \in A : x + v \in A\}|/|A|$.
+
+\begin{theorem}[Quotient-Projection Local $L^1$ Stability in $\F_q^n$ and $\F_3^n$ Stability Beyond $\frac{1}{5}$]
+\label{thm:quotient_l1}
+Let $q \ge 3$ be a prime power and $n \ge d \ge d_0 \ge 2$.
+\begin{enumerate}[label=\textnormal{(\Alph*)},leftmargin=2em,itemsep=2pt]
+  \item \emph{(Quotient-Projection Local $L^1$ Basin):} With zero $q^{-n}$ error, let $V = x_0 + W \subseteq \F_q^n$ be a codimension-$d$ affine subspace with $P_{\mathrm{tr}} := p_1(n, d) \in [c_{\mathrm{lb}}, 1]$, and let $A \subseteq \F_q^n$ satisfy $u := |V \setminus A|/|V| \le u_{\max}$ and $v := |A \setminus V|/|V| \le v_{\max}$. If $\alpha_0, \alpha_q \in [0, 1]$ satisfy, for both $(\theta, \alpha) \in \{(0, \alpha_0), (\frac{1}{q}, \alpha_q)\}$ and both $P \in \{c_{\mathrm{lb}}, 1\}$,
+  \begin{equation}
+  \label{eq:quotient_l1_verts}
+  \begin{aligned}
+    c_u(\theta, P) &:= -P + (1 - P)\theta\frac{q}{q - 1} + 2\alpha v_{\max} P < 0,\\
+    c_v(\theta, P) &:= -P + (1 - P)(1 - \theta)\frac{q^{d_0}}{q^{d_0} - 1} + \Bigl(2(1 - \alpha)u_{\max} + \frac{v_{\max}}{2}\Bigr) P < 0,
+  \end{aligned}
+  \end{equation}
+  then $\lambda^*_q(n, d, 1, A) < p_1(n, d)$ whenever $A \neq V$ (i.e.\ $(u, v) \neq (0, 0)$).
+  \item \emph{(Global Finite-$n$ Stability on $\F_3^n$ Beyond $\frac{1}{5}$, zero $3^{-n}$ error):} Let $n \ge d \ge 2$ and let $A \subseteq \F_3^n$ be nonempty with $\lambda^*_3(n, d, 1, A) \ge p_1(n, d)$ and $\mu_{\mathrm{line}}(A) \ge (1 - \eta_0)\alpha^2$, where
+  \[
+  \begin{gathered}
+    \eta_0 = \frac{206}{1000} > \frac{1}{5} \quad \bigl(d = 2,\ +31.2\%\text{ over~\cite{ErikssonCubic2026}}\bigr),\\
+    \text{or}\qquad \eta_0 = \frac{193}{1000} \quad \bigl(\text{all } d \ge 3,\ +78.7\%\text{ over~\cite{ErikssonCubic2026}}\bigr).
+  \end{gathered}
+  \]
+  Then $W := \{v \in \F_3^n : p_{\mathrm{tr}}(v) \ge r_+(\eta_0)\}$ is an exact codimension-$d$ $\F_3$-subspace, its dominant coset $V$ satisfies $(u, v) \in [0, u_{\max}] \times [0, v_{\max}]$ inside the certified Quotient-Projection basin~\eqref{eq:quotient_l1_verts} (with $\alpha_0 = \frac{9}{10}, \alpha_3 = \frac{7}{10}$), and therefore $A = V$ with $\lambda^*_3(n, d, 1, A) = p_1(n, d)$.
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Universal Projected $r$-D JBS Cliffs and Exact $\AG(d{+}1, 3)$ Hyperplane Spectra ($k = 6, 7$)]
+\label{thm:proj_jbs_ag43}
+\leavevmode
+\begin{enumerate}[label=\textnormal{(\Alph*)},leftmargin=2em,itemsep=2pt]
+  \item \emph{(Universal Projected $r$-D Jamison--Brouwer--Schrijver lower bound):} For every prime power $q \ge 3$, every $d \ge d_0 \ge 2$, and every $k$-subset $S \subseteq \AG(d + 1, q)$, the fraction $p_0(S)$ of affine hyperplanes of $\AG(d + 1, q)$ disjoint from $S$ satisfies
+  \begin{equation}
+  \label{eq:proj_jbs}
+    p_0(S) \ge \max_{1 \le r \le d_0 + 1} \frac{\max\bigl(0,\, r(q - 1) + 1 - k\bigr)}{q\,\frac{q^r - 1}{q - 1}}.
+  \end{equation}
+  In particular, for $d \ge 3$, at $(q, k) = (5, 10)$ the $r = 3$ projection gives $p_0(S) \ge \frac{3}{155}$ (vs.\ $0$ for $r \le 2$), lifting the integer hyperplane drop $\mathrm{drop}(5, 10, d \ge 3)$ unconditionally from $\frac{1}{5}$ to $\frac{37}{155} > 0.2387$.
+  \item \emph{(Exact $\AG(d{+}1, 3)$ hyperplane spectra for $k = 6, 7$, all $d \ge 3$):} For every $d \ge 3$ and every $k$-subset $S \subseteq \AG(d + 1, 3)$ with tangent-hyperplane fraction $p_1(S)$ and drop $\mathrm{drop}(S) := \frac{2}{3} - p_1(S)$:
+  \begin{enumerate}[label=\textnormal{(\roman*)},leftmargin=1.8em,itemsep=1pt]
+    \item If $S$ is line-free of size $k = 6$, then $p_1(S) \le \frac{35}{120} = \frac{7}{24}$, so $\mathrm{drop}_{\mathrm{free}}(3, 6, d \ge 3) \ge \frac{3}{8}$ ($+73.1\%$ over~\cite{ErikssonCubic2026}'s $\frac{13}{60}$).
+    \item If $S$ is line-free of size $k = 7$, then $p_1(S) \le \frac{29}{120}$, so $\mathrm{drop}_{\mathrm{free}}(3, 7, d \ge 3) \ge \frac{17}{40}$ ($+91.3\%$ over~\cite{ErikssonCubic2026}'s $\frac{2}{9}$).
+    \item If $S$ contains a full affine line and has size $k = 7$, then $p_1(S) \le \frac{33}{120} = \frac{11}{40}$, yielding $\mathrm{drop}_{\mathrm{has}}(3, 7, d \ge 3) \ge \frac{47}{120}$ ($+62.1\%$ over the prior bound $\frac{29}{120}$ of~\cite{ErikssonCubic2026}).
+  \end{enumerate}
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Five Simultaneous Frontier Surges, Breaking $\frac{3}{4 q^2}$ for $q \ge 5$, and Universal $\frac{13}{48 q^2}$]
+\label{thm:bounds}
+For all prime powers $q \ge 3$ and integers $d \ge 2$:
+\begin{align}
+  \lambda^*_3(2, 1) &\le \frac{2}{3} - \frac{3}{7 \cdot 3^2} = \frac{13}{21} \approx 0.61905,
+    &&\bigl(+14.3\% \text{ over } \tfrac{5}{8}\text{ of~\cite{ErikssonCubic2026}}\bigr), \label{eq:q3d2}\\
+  \sup_{d \ge 3}\lambda^*_3(d, 1) &\le \frac{2}{3} - \frac{11}{40 \cdot 3^2} = \frac{229}{360} \approx 0.63611,
+    &&\bigl(+10.0\% \text{ over } \tfrac{23}{36}\text{ of~\cite{ErikssonCubic2026}}\bigr), \label{eq:q3d3}\\
+  \lambda^*_4(2, 1) &\le \frac{3}{4} - \frac{13}{48 \cdot 4^2} = \frac{563}{768} \approx 0.73307,
+    &&\bigl(+1.56\% \text{ over } \tfrac{11}{15}\text{ of~\cite{ErikssonCubic2026}}\bigr), \label{eq:q4d2}\\
+  \sup_{d \ge 3}\lambda^*_4(d, 1) &\le \frac{3}{4} - \frac{9}{26 \cdot 4^2} = \frac{303}{416} \approx 0.72837,
+    &&\bigl(+3.85\% \text{ over } \tfrac{35}{48}\text{ of~\cite{ErikssonCubic2026}}\bigr), \label{eq:q4d3}\\
+  \sup_{d \ge 3}\lambda^*_5(d, 1) &\le \frac{4}{5} - \frac{31}{40 \cdot 5^2} = \frac{769}{1000} = 0.76900,
+    &&\bigl(+13.3\% \text{ over } \tfrac{367}{475}\text{ of~\cite{ErikssonCubic2026}}\bigr). \label{eq:q5d3}
+\end{align}
+Combined with exactness $\lambda^*_q(d, 1) = c_q(d, 0)$ for $q \ge 7, d \ge 2$~\cite{ErikssonQ7_2026} (normalized gap $\ge \frac{6}{7}$) and $(q, d) = (5, 2)$~\cite{ErikssonQ5D2_2026} (normalized gap $\frac{4}{5}$), every prime power $q \ge 3$ and every $d \ge 2$ satisfy the zero-exception universal hierarchy:
+\begin{equation}
+\label{eq:universal_13_48}
+  \lambda^*_q(d, 1) \le
+  \begin{cases}
+    \dfrac{q - 1}{q} - \dfrac{13}{48 q^2}, & \forall\, q \ge 3,\ d \ge 2 \quad (+8.33\%\text{ over }\tfrac{1}{4 q^2}\text{ of~\cite{ErikssonCubic2026}}),\\[8pt]
+    \dfrac{q - 1}{q} - \dfrac{11}{40 q^2}, & \forall\, q \ge 3,\ d \ge 3 \quad (+10.0\%),\\[8pt]
+    \dfrac{q - 1}{q} - \dfrac{9}{26 q^2}, & \forall\, q \ge 4,\ d \ge 3 \quad (+3.85\%),\\[8pt]
+    \dfrac{q - 1}{q} - \dfrac{31}{40 q^2}, & \forall\, q \ge 5,\ d \ge 2 \quad (+13.3\%,\ \text{breaks }\tfrac{3}{4 q^2}).
+  \end{cases}
+\end{equation}
+\end{theorem}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig_quotient_l1_proj_jbs_c56.pdf}
+  \caption{\textbf{Cycle 56 breakthroughs.}
+  \textbf{(a)}~Quotient-Projection $L^1$ stability gains on $\F_3^n$ ($\eta_0 = \frac{206}{1000}$ at $d = 2$, breaking $\frac{1}{5}$; $\eta_0 = \frac{193}{1000}$ for all $d \ge 3$) and exact $\AG(d{+}1, 3)$ hyperplane cliff leaps for $k = 6, 7$ versus Cycle~55~\cite{ErikssonCubic2026}.
+  \textbf{(b)}~Simultaneous Cycle~56 advances across all five remaining open $\{3, 4, 5\}$ regimes (Cycle~55 vs.\ Cycle~56 normalized gaps $q^2(\frac{q-1}{q} - \lambda^*_q(d, 1))$ and exact subspace benchmarks $c_q(d_0, 0)$), led by $(q = 3, d = 2)$ breaking $\frac{3}{7 q^2}$ and $(q = 5, d \ge 3)$ shattering $\frac{3}{4 q^2}$ to $\frac{31}{40 q^2}$.
+  \textbf{(c)}~Progression of the zero-exception universal bound $c / q^2$ across all prime powers $q \ge 3, d \ge 2$ from Cycle~48 ($\frac{1}{19 q^2}$) to Cycle~56 ($\frac{13}{48 q^2}$, $+8.33\%$ over Cycle~55's $\frac{1}{4 q^2}$).}
+  \label{fig:overview}
+\end{figure}
+
+% ============================================================================
+\section{Proof of Theorem~\texorpdfstring{\ref{thm:quotient_l1}}{1}: Quotient-Projection Local \texorpdfstring{$L^1$}{L1} Stability}
+\label{sec:quotient_l1}
+
+\begin{lemma}[Exact Quotient-Projection Decomposition and Transverse Moments]
+\label{lem:quotient_decomp}
+Let $V = x_0 + W \subseteq \F_q^n$ be a codimension-$d$ affine subspace ($n \ge d \ge 2$), let $A \subseteq \F_q^n$ with $u := |V \setminus A|/|V|$ and $v := |A \setminus V|/|V|$, and let $F = y_0 + U \in \Aff_q(n, d)$ be uniform random. Partition $\Aff_q(n, d)$ into transverse ($\dim(U \cap W) = 0$, prob.\ $P_{\mathrm{tr}} = p_1(n, d)$), secant ($\dim(F \cap V) \ge 1$, prob.\ $P_{\mathrm{sec}}$), and disjoint ($F \cap V = \emptyset$, prob.\ $P_{\mathrm{disj}}$) flats. Then, with \emph{zero} $q^{-n}$ error:
+\begin{enumerate}[label=\textnormal{(\roman*)},leftmargin=1.8em,itemsep=1pt]
+  \item $P_{\mathrm{sec}} = \theta(1 - P_{\mathrm{tr}})$ and $P_{\mathrm{disj}} = (1 - \theta)(1 - P_{\mathrm{tr}})$ for some $\theta \in [0, 1/q]$.
+  \item On the transverse event ($F \cap V = \{z\}$), setting $X := \mathbf{1}[z \in V \setminus A]$ and $Y := |(F \setminus V) \cap A|$, we have $\E_{\mathrm{trans}}[X] = u$, $\E_{\mathrm{trans}}[Y] = v$, $\E_{\mathrm{trans}}[X Y] = u v$, and $\E_{\mathrm{trans}}[Y(Y - 1)] \le v^2$ (and hence $\E_{\mathrm{trans}}[X \cdot Y(Y - 1)] \le v^2$).
+  \item $\Prob_{\mathrm{sec}}[|F \cap A| = 1] \le \frac{q}{q - 1} u$ and $\Prob_{\mathrm{disj}}[|F \cap A| = 1] \le \frac{q^d}{q^d - 1} v$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+\textbf{(i)} Condition on any non-transverse direction $U$ with $r := \dim(U \cap W) \ge 1$. Under the quotient map $\pi : \F_q^n \to \F_q^n / W \cong \F_q^d$, $\pi(V)$ is a single point and $\pi(F) = \pi(y_0) + \pi(U)$ is a uniform random translate of the $(d - r)$-subspace $\pi(U)$ in $\F_q^d$. Thus $\Prob[F \cap V \neq \emptyset \mid U] = \Prob[\pi(V) \in \pi(F) \mid U] = q^{-r} \le q^{-1}$. Averaging over all non-transverse $U$ gives $P_{\mathrm{sec}} = \theta(1 - P_{\mathrm{tr}})$ with $\theta \in [0, 1/q]$ and $P_{\mathrm{disj}} = 1 - P_{\mathrm{tr}} - P_{\mathrm{sec}} = (1 - \theta)(1 - P_{\mathrm{tr}})$.
+
+\textbf{(ii)} Fix a base complement $U_0 \cong \F_q^d$ of $W$ in $\F_q^n$; every complement $U$ of $W$ is uniquely the graph $U_\phi := \{x + \phi(x) : x \in U_0\}$ of a linear map $\phi : U_0 \to W$, chosen uniformly among all $|W|^d$ linear maps independently of the uniform point $z \in V$. Hence $\E_{\mathrm{trans}}[X] = u$ and $\E_{\mathrm{trans}}[Y] = v$ (each coset $C \neq V$ is hit at a uniform point). For any $z \in V$ and $w \in C \neq V$, writing $w - z = x_1 + w_1$ with $x_1 \in U_0 \setminus \{0\}$ and $w_1 \in W$, we have $z, w \in F \iff F \cap V = \{z\}$ (prob.\ $1/|V|$) and $\phi(x_1) = w_1$ (prob.\ $1/|W| = 1/|V|$), so $\Prob_{\mathrm{trans}}[z, w \in F] = |V|^{-2}$ and $\E_{\mathrm{trans}}[X Y] = u v$. For any ordered pair $(w_1, w_2)$ of distinct points in $A \setminus V$ lying in cosets $C_i, C_j \neq V$:
+\begin{itemize}[leftmargin=1.5em,itemsep=1pt]
+  \item If $C_i = C_j$, then $\Prob_{\mathrm{trans}}[w_1, w_2 \in F] = 0$ because a transverse $d$-flat meets each coset in one point.
+  \item If $C_i \neq C_j$ and $\pi(C_i), \pi(C_j), \pi(V)$ are non-collinear in $\F_q^d$, then $x_1 := \pi(w_1 - x_0)$ and $x_2 := \pi(w_2 - x_0)$ are linearly independent in $U_0$, so prescribing $F \cap C_i = \{w_1\}$ and $F \cap C_j = \{w_2\}$ imposes two independent affine-linear constraints on $(z, \phi)$ of probability $|V|^{-2}$.
+  \item If $C_i \neq C_j$ and $\pi(C_i), \pi(C_j), \pi(V)$ are collinear (so $x_2 = c x_1$ for a unique $c \in \F_q^* \setminus \{1\}$), then $w_1, w_2 \in F$ forces both the intersection point $z := (c w_1 - w_2)/(c - 1) \in V$ (prob.\ $1/|V|$) and $\phi(x_1) = w_1 - z$ (prob.\ $1/|V|$), again giving probability $|V|^{-2}$.
+\end{itemize}
+Summing over all ordered distinct pairs $(w_1, w_2) \in (A \setminus V)^2$ yields
+\[
+  \E_{\mathrm{trans}}[Y(Y - 1)]
+  = \frac{|A \setminus V|^2 - \sum_{C \neq V}|A \cap C|^2}{|V|^2}
+  \le v^2.
+\]
+Since $0 \le X \le 1$, we also have $\E_{\mathrm{trans}}[X \cdot Y(Y - 1)] \le \E_{\mathrm{trans}}[Y(Y - 1)] \le v^2$ (exhaustively confirmed on all $512$ subsets of $\F_3^2$ in Lean~4 Theorem~6).
+
+\textbf{(iii)} Conditioned on $F$ secant ($\dim(F \cap V) \ge 1$), picking a uniform random affine line $L \subseteq F \cap V$ yields a uniform random line of $V$. Whenever $|F \cap A| = 1$, we have $|L \cap A| \le 1$, so $(q - 1)\mathbf{1}[|L \cap A| \le 1] \le |L \cap (V \setminus A)|$; taking expectations over $L$ gives $\Prob_{\mathrm{sec}}[|F \cap A| = 1] \le \frac{q}{q - 1} u$. Conditioned on $F$ disjoint from $V$, the subgroup of $\AGL(n, q)$ stabilizing $V$ acts transitively on $\F_q^n \setminus V$, so every $x \in \F_q^n \setminus V$ belongs to $F$ with probability $\frac{|F|}{|\F_q^n \setminus V|} = \frac{q^d}{(q^d - 1)|V|}$; Markov's inequality yields $\Prob_{\mathrm{disj}}[|F \cap A| = 1] \le \E_{\mathrm{disj}}[|F \cap A|] = \frac{q^d}{q^d - 1} v$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:quotient_l1}]
+\textbf{Part (A):} For every $X \in \{0, 1\}$ and every integer $Y \ge 0$, the elementary pointwise inequality
+\[
+  \mathbf{1}[|F \cap A| = 1] = (1 - X)\mathbf{1}[Y = 0] + X\mathbf{1}[Y = 1]
+  \le 1 - X - Y + 2 X Y + \frac{1}{2} Y(Y - 1)
+\]
+holds identically (at $X = 0$, the right-hand side is $1 - Y + \binom{Y}{2} \ge \mathbf{1}[Y = 0]$ with equality for $Y \in \{0, 1, 2\}$; at $X = 1$, it is $Y + \binom{Y}{2} \ge \mathbf{1}[Y = 1]$ for all $Y \ge 0$). Taking expectations via Lemma~\ref{lem:quotient_decomp}(i)--(iii) and using $\frac{q^d}{q^d - 1} \le \frac{q^{d_0}}{q^{d_0} - 1}$ for $d \ge d_0$, we obtain
+\begin{align*}
+  \lambda^*_q(n, d, 1, A) - P_{\mathrm{tr}}
+  &\le P_{\mathrm{tr}}\Bigl(-u - v + 2 u v + \frac{1}{2} v^2\Bigr)
+    + (1 - P_{\mathrm{tr}})\theta\frac{q}{q - 1} u
+    + (1 - P_{\mathrm{tr}})(1 - \theta)\frac{q^{d_0}}{q^{d_0} - 1} v.
+\end{align*}
+For any $\alpha \in [0, 1]$, on $[0, u_{\max}] \times [0, v_{\max}]$ we have $2 u v \le 2\alpha v_{\max} u + 2(1 - \alpha) u_{\max} v$ (since the difference is $2\alpha u(v_{\max} - v) + 2(1 - \alpha) v(u_{\max} - u) \ge 0$; formalized over any \texttt{OrderedCommRing} in Lean~4 Theorem~5) and $\frac{1}{2} v^2 \le \frac{v_{\max}}{2} v$. Choosing $\alpha(\theta) := (1 - q\theta)\alpha_0 + (q\theta)\alpha_q \in [0, 1]$ (an affine function of $\theta \in [0, 1/q]$), both linear coefficients $c_u(\theta, P_{\mathrm{tr}})$ and $c_v(\theta, P_{\mathrm{tr}})$ are bilinear---hence separately affine in $\theta \in [0, 1/q]$ and $P_{\mathrm{tr}} \in [c_{\mathrm{lb}}, 1]$. By convex combination negativity (Lean~4 Theorem~5), strict negativity~\eqref{eq:quotient_l1_verts} at all four vertices $(\theta, P) \in \{0, 1/q\} \times \{c_{\mathrm{lb}}, 1\}$ forces $c_u(\theta, P_{\mathrm{tr}}) < 0$ and $c_v(\theta, P_{\mathrm{tr}}) < 0$, whence $\lambda^*_q(n, d, 1, A) - P_{\mathrm{tr}} \le c_u u + c_v v < 0$ whenever $(u, v) \neq (0, 0)$.
+
+\textbf{Part (B):} Let $A \subseteq \F_3^n$ satisfy $\lambda^*_3(n, d, 1, A) \ge p_1(n, d) > c_{\mathrm{lb}}$ (with $c_{\mathrm{lb}} = \frac{16}{27}$ at $d = 2$ and $c_{\mathrm{lb}} = \frac{5601}{10000} < c_3(\infty, 0)$ for $d \ge 3$) and $\mu_{\mathrm{line}}(A) \ge (1 - \eta_0)\alpha^2$, where $\eta_0 = \frac{206}{1000}$ ($d = 2$) or $\eta_0 = \frac{193}{1000}$ ($d \ge 3$). Both satisfy $\eta_0 < \frac{2}{9}$, so by~\cite[Lemma~1]{ErikssonCubic2026} ($C_{3,\mathrm{cross}} = 1$, $C_{3,\mathrm{glob}} = \frac{7}{8} \le 1$) and additive energy, $W := \{v \in \F_3^n : p_{\mathrm{tr}}(v) \ge r_+(\eta_0)\}$ is an exact $\F_3$-subspace of codimension $c := n - \dim(W)$ with $M := |A|/|W| \le \frac{1}{\sigma_0} < M_{\max}$, $\sigma_0 := \frac{(1 - \eta_0)^2 - r_-}{1 - r_-}$, and dominant coset $V := C_1$ of density $\rho_1 \ge r_+(\eta_0)$. We audit every case in Table~\ref{tab:f3_stab} (Lean~4 Theorems~7--8):
+\begin{itemize}[leftmargin=1.5em,itemsep=2pt]
+  \item \emph{Case $c < d$:} For $d \ge 3$, $\Prob[F \cap V = \emptyset] < \frac{1}{6}$ as in~\cite{ErikssonCubic2026}. For $d = 2$, the only possible $c < 2$ with $c \ge 1$ is $c = 1$ (if $c = 0$, $V = \F_3^n$ and $\Prob[F \cap V = \emptyset] = 0$): a $2$-flat $F = y_0 + U$ misses the hyperplane $V = x_0 + W$ if and only if $U \subseteq W$ and $y_0 \notin V$, which has exact probability
+  \[
+    \Prob[F \cap V = \emptyset]
+    = \frac{2}{3} \cdot \frac{(3^{n-1} - 1)(3^{n-1} - 3)}{(3^n - 1)(3^n - 3)}
+    < \frac{2}{27} \qquad (\forall\, n \ge 3),
+  \]
+  since $(3^n - 1)(3^n - 3) - 9(3^{n-1} - 1)(3^{n-1} - 3) = 24(3^{n-1} - 1) > 0$ (formalized for all $n \ge 3$ in Lean~4 Theorem~6). Combining with the secant bound $\frac{3}{2} r_-$ yields $\frac{2}{27} + \frac{3}{2} r_- < 0.5094 < \frac{16}{27}$ ($d = 2$) and $\frac{1}{6} + \frac{3}{2} r_- < 0.5586 < \frac{5601}{10000}$ ($d \ge 3$).
+  \item \emph{Cases $c \ge d + 2$ and $c = d + 1$:} Identical to~\cite{ErikssonCubic2026} (Markov $M/9 \le \frac{1}{9\sigma_0} < c_{\mathrm{lb}}$; non-transverse $H(v)$ $r_- M_{\max}/3 < c_{\mathrm{lb}}$; and $1$-line Matching Pair-Hit $M_{\max}/3 - p_{\mathrm{pair}}(d_0)(\sigma_0 M_{\max}^2 - 1) < c_{\mathrm{lb}}$ with $6 p_{\mathrm{pair}}(d_0)\sigma_0 M_{\max} < 1$; Table~\ref{tab:f3_stab}).
+  \item \emph{Case $c = d$:} The $3$-bucket inequality $q_3(s) := 3 s^2 - 2 s + \eta_0 \ge 0$ (for $s := 1 - \rho_1/M$) with $q_3(s_{\mathrm{lo}}) < 0$ and $q_3(s_{\mathrm{hi}}) < 0$ forces either $s \le s_{\mathrm{lo}}$ or $s \ge s_{\mathrm{hi}}$. On the upper branch $s \ge s_{\mathrm{hi}}$, we have $M \in [\mu_{\min}, M_{\max}]$ with $\mu_{\min} := \frac{r_+}{1 - s_{\mathrm{hi}}} < M_{\max}$ (a strictly forward non-empty interval!). Partition $[\mu_{\min}, M_{\max}]$ into $20$ uniform subintervals $[u_A, u_B]$ ($u_A < u_B$); for every $M \in [u_A, u_B]$, the transverse variance satisfies $\mathrm{Var}_{\mathrm{trans}}(|F \cap A|) \le M - \sigma_0 M^2 \le v_{\max}(u_A, u_B) := \max(0, u_A - \sigma_0 u_A^2, u_B - \sigma_0 u_B^2, \mathbf{1}[u_A \le \frac{1}{2\sigma_0} \le u_B]\frac{1}{4\sigma_0})$, so Cantelli's inequality bounds $\Prob_{\mathrm{trans}}[|F \cap A| = 1] \le \frac{v_{\max}}{v_{\max} + (u_A - 1)^2}$ while the non-transverse $H(v)$ bound gives $\Prob_{\mathrm{nt}}[|F \cap A| = 1] \le \min(1, r_- u_B)$. Since $P_{\mathrm{tr}} \in [c_{\mathrm{lb}}, 1]$, the convex combination lies at most $\max(\mathrm{cant}, c_{\mathrm{lb}}\mathrm{cant} + (1 - c_{\mathrm{lb}})\mathrm{nt}) < c_{\mathrm{lb}}$ across all $20$ subintervals (maximum $0.5797 < 0.5926$ at $d = 2$ and $0.3863 < 0.5601$ for $d \ge 3$, cross-checked on $40$-step grids in \texttt{verify\_independent.py}), eliminating $s \ge s_{\mathrm{hi}}$.
+  \item \emph{Closing $s \le s_{\mathrm{lo}}$ via Part (A):} When $s \le s_{\mathrm{lo}}$, we have $u = 1 - \rho_1 \le 1 - r_+ =: u_{\max}$ and $v = M - \rho_1 = \rho_1 \frac{s}{1 - s} \le \frac{s_{\mathrm{lo}}}{1 - s_{\mathrm{lo}}} =: v_{\max}$. At $\alpha_0 = \frac{9}{10}, \alpha_3 = \frac{7}{10}$, all four vertices~\eqref{eq:quotient_l1_verts} are strictly negative (Table~\ref{tab:f3_stab}; Lean~4 Theorems~7--8), forcing $A = V$ and $\lambda^*_3(n, d, 1, A) = p_1(n, d)$. \qedhere
+\end{itemize}
+\end{proof}
+
+\begin{table}[t]
+\centering
+\scriptsize
+\caption{Exact zero-float Quotient-Projection $L^1$ stability audit for $\F_3^n$ (Theorem~\ref{thm:quotient_l1}(B), Lean~4 Theorems~7--8, zero $3^{-n}$ error; every $c \neq d$ and $c = d$ upper-branch maximum lies strictly below $c_{\mathrm{lb}}$, and all four Quotient-Projection basin vertices satisfy $c_u, c_v < 0$).}
+\label{tab:f3_stab}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lccccccccccccc@{}}
+\toprule
+Regime & $\eta_0$ & $c_{\mathrm{lb}}$ & $M_{\max}$ & $c < d$ & $c \ge d{+}2$ & $c = d{+}1$ & $[\mu_{\min}, M_{\max}]$ & $c{=}d$ max & $u_{\max}$ & $v_{\max}$ & $\max c_u$ & $\max c_v$ \\
+\midrule
+$\F_3^n, d = 2$ & $\frac{206}{1000}$ & $\frac{16}{27}$ ($0.5926$) & $\frac{2087}{1000}$ & $0.5094$ & $0.2318$ & $0.5841$ & $[1.5406, 2.0870]$ & $0.5797$ & $0.2903$ & $0.1460$ & $-0.2678$ & $-0.0566$ \\
+$\F_3^n, d \ge 3$ & $\frac{193}{1000}$ & $\frac{5601}{10000}$ ($0.5601$) & $\frac{1895}{1000}$ & $0.5586$ & $0.2105$ & $0.5346$ & $[1.6394, 1.8950]$ & $0.3863$ & $0.2613$ & $0.1328$ & $-0.2360$ & $-0.0368$ \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+% ============================================================================
+\section{Proof of Theorem~\texorpdfstring{\ref{thm:proj_jbs_ag43}}{2}: Projected \texorpdfstring{$r$}{r}-D JBS and Exact \texorpdfstring{$\AG(d{+}1, 3)$}{AG(d+1,3)} Spectra}
+\label{sec:proj_jbs_ag43}
+
+\begin{proof}[Proof of Theorem~\ref{thm:proj_jbs_ag43}]
+\textbf{Part (A):} Fix $1 \le r \le d_0 + 1 \le d + 1$ and any $(d + 1 - r)$-dimensional linear subspace $L \le \F_q^{d + 1}$. Under the quotient projection $\pi_L : \AG(d + 1, q) \to \AG(d + 1, q)/L \cong \AG(r, q)$, the projected image satisfies $|\pi_L(S)| \le |S| = k$. By the Jamison--Brouwer--Schrijver theorem~\cite{Jamison1977,BrouwerSchrijver1978}, any blocking set of all affine hyperplanes of $\AG(r, q)$ has size at least $r(q - 1) + 1$. Since picking one point from each affine hyperplane of $\AG(r, q)$ missed by $\pi_L(S)$ augments $\pi_L(S)$ to a blocking set, $\pi_L(S)$ misses at least $\max(0, r(q - 1) + 1 - k)$ of the $q \frac{q^r - 1}{q - 1}$ affine hyperplanes of $\AG(r, q)$. Every such missed hyperplane pulls back under $\pi_L^{-1}$ to an affine hyperplane of $\AG(d + 1, q)$ parallel to $L$ that is disjoint from $S$. Because $\GL(d + 1, q)$ acts transitively on $(d + 1 - r)$-subspaces and on hyperplane directions, choosing a uniform random $(d + 1 - r)$-subspace $L$ and then a uniform random affine hyperplane parallel to $L$ produces a uniform random affine hyperplane of $\AG(d + 1, q)$. Averaging over $L$ yields~\eqref{eq:proj_jbs}. In particular, at $(q, k) = (5, 10)$ for all $d \ge 3$, the $1$D and $2$D projections vanish ($q - k < 0$ and $2q - 1 - k < 0$), whereas the $3$D projection ($r = 3$) yields $p_0(S) \ge \frac{3 \cdot 4 + 1 - 10}{5 \cdot 31} = \frac{3}{155}$ (exceeding the $4$D bound $\frac{7}{780}$). Substituting $1 - p_0(S) \le \frac{152}{155}$ into the integer hyperplane moment bound ($t = 2$, $E_2 = \frac{90}{25}$) lifts $\mathrm{drop}(5, 10, d \ge 3)$ unconditionally from $\frac{1}{5}$ to $\frac{4}{5} - \frac{1}{2}\bigl(\frac{90}{25} - 8 + 6 \cdot \frac{152}{155}\bigr) = \frac{37}{155} > 0.2387$.
+
+\textbf{Part (B):} Let $S \subseteq \AG(d + 1, 3)$ ($d \ge 3$) have $|S| = k$ and affine span $A_S := \mathrm{aff}(S) \cong \AG(r, 3)$ with $r \le \min(d + 1, k - 1)$. Any affine hyperplane $H \subseteq \AG(d + 1, 3)$ with $|H \cap S| = 1$ cannot contain $A_S$, so $H_0 := H \cap A_S$ is an affine hyperplane of $A_S$ with $|H_0 \cap S| = 1$. Conversely, each such $H_0 = \{x \in A_S : \ell_0(x) = c_0\}$ extends to exactly $3^{d + 1 - r}$ hyperplanes $H \subseteq \AG(d + 1, 3)$ (choosing the values of $\ell$ freely on a complementary subspace of dimension $d + 1 - r$). Dividing by the total $\frac{3}{2}(3^{d + 1} - 1)$ affine hyperplanes of $\AG(d + 1, 3)$ gives the exact affine-span lifting bound
+\begin{equation}
+\label{eq:span_lifting}
+  p_1^{\AG(d + 1, 3)}(S)
+  = \frac{3^{d + 1 - r}\, N_1^{\AG(r, 3)}(S)}{\frac{3}{2}(3^{d + 1} - 1)}
+  = \frac{2\, N_1^{\AG(r, 3)}(S)}{3^r(1 - 3^{-(d + 1)})}
+  \le \frac{2\, N_1^{\AG(r, 3)}(S)}{3^r(1 - 3^{-4})}
+  = \frac{N_1^{\AG(r, 3)}(S)}{3^{r - 4} \cdot 120}
+\end{equation}
+for every $d \ge 3$. For the unique $\AGL(k - 1, 3)$-orbit of the $k$-simplex $\Delta_{k - 1}$ in $\AG(k - 1, 3)$ with vertices $\{0, e_1, \dots, e_{k - 1}\}$, a hyperplane $\sum a_i x_i = c$ meets $\Delta_{k - 1}$ in $\{0\}$ iff $c = 0$ and all $a_i \in \F_3^*$ ($2^{k - 2}$ projective directions), so by vertex transitivity $N_1^{\AG(k - 1, 3)}(\Delta_{k - 1}) = k \cdot 2^{k - 2}$. We evaluate~\eqref{eq:span_lifting} across every possible span dimension $r$:
+\begin{enumerate}[label=\textnormal{(\roman*)},leftmargin=1.8em,itemsep=2pt]
+  \item \emph{Line-free $k = 6$:}
+    \begin{itemize}[leftmargin=1.2em,itemsep=1pt]
+      \item $r \le 3$: By~\cite[Theorem~2(B)]{ErikssonCubic2026}, $N_1^{\AG(3, 3)}(S) \le 10$, giving $p_1 \le \frac{3 \cdot 10}{120} = \frac{1}{4}$.
+      \item $r = 4$: Choosing $5$ affinely independent points of $S$, $\AGL(4, 3)$ maps them to $\{0, 1, 3, 9, 27\}$ in $\{0, \dots, 80\}$ ($a \cdot 27 + b \cdot 9 + c \cdot 3 + d$), banning themselves and their $10$ third collinear points (leaving $66$ non-collinear extensions). Exhaustive evaluation over all $66$ extensions across all $120$ hyperplanes of $\AG(4, 3)$ yields $\max N_1 = 35$, giving $p_1 \le \frac{35}{120} = \frac{7}{24}$ (Lean~4 Theorem~10).
+      \item $r = 5$: Unique $6$-simplex $\Delta_5$ with $N_1 = 6 \cdot 2^4 = 96$, giving $p_1 \le \frac{96}{360} = \frac{4}{15} < \frac{7}{24}$.
+    \end{itemize}
+    Thus $p_1(S) \le \frac{7}{24}$ and $\mathrm{drop}_{\mathrm{free}}(3, 6, d \ge 3) \ge \frac{2}{3} - \frac{7}{24} = \frac{3}{8}$.
+  \item \emph{Line-free $k = 7$:}
+    \begin{itemize}[leftmargin=1.2em,itemsep=1pt]
+      \item $r \le 3$: $N_1^{\AG(3, 3)}(S) \le 8$~\cite{ErikssonCubic2026}, giving $p_1 \le \frac{24}{120} = \frac{1}{5}$.
+      \item $r = 4$: Extending $\{0, 1, 3, 9, 27\}$ by all $1{,}995$ non-collinear pairs in the $66$ remaining points across all $120$ hyperplanes of $\AG(4, 3)$ yields $\max N_1 = 29$, giving $p_1 \le \frac{29}{120}$ (Lean~4 Theorem~11).
+      \item $r = 5$: Choosing $6$ affinely independent points mapped to $\Delta_5 \subseteq \AG(5, 3)$ leaves $243 - 6 - 15 = 222$ non-collinear $7$th points; exhaustive evaluation over all $222$ extensions across all $121$ directions of $\AG(5, 3)$ gives $\max N_1 = 80$, hence $p_1 \le \frac{80}{360} = \frac{2}{9} < \frac{29}{120}$ (Lean~4 Theorem~12).
+      \item $r = 6$: Unique $7$-simplex $\Delta_6$ with $N_1 = 7 \cdot 2^5 = 224$, giving $p_1 \le \frac{224}{1080} = \frac{28}{135} < \frac{29}{120}$.
+    \end{itemize}
+    Thus $p_1(S) \le \frac{29}{120}$ and $\mathrm{drop}_{\mathrm{free}}(3, 7, d \ge 3) \ge \frac{2}{3} - \frac{29}{120} = \frac{17}{40}$.
+  \item \emph{Has-line $k = 7$:} Since $S$ contains a $3$-point line, $r \le 5$.
+    \begin{itemize}[leftmargin=1.2em,itemsep=1pt]
+      \item $r \le 3$: $N_1^{\AG(3, 3)}(S) \le 11$~\cite{ErikssonCubic2026}, giving $p_1 \le \frac{33}{120} = \frac{11}{40}$.
+      \item $r = 4$: Mapping the line to $\{0, 1, 2\}$ and three affinely independent points outside it to $\{3, 9, 27\}$ leaves $81 - 6 = 75$ choices for the $7$th point; exhaustive evaluation gives $\max N_1 = 32$, hence $p_1 \le \frac{32}{120} < \frac{33}{120}$ (Lean~4 Theorem~12).
+      \item $r = 5$: Unique $\AGL(5, 3)$-orbit $\{0, e_5, 2 e_5, e_4, e_3, e_2, e_1\}$ with exact $N_1 = 80$, hence $p_1 \le \frac{80}{360} = \frac{2}{9} < \frac{33}{120}$ (Lean~4 Theorem~12).
+    \end{itemize}
+    Thus $p_1(S) \le \frac{33}{120}$ and $\mathrm{drop}_{\mathrm{has}}(3, 7, d \ge 3) \ge \frac{2}{3} - \frac{33}{120} = \frac{47}{120}$. \qedhere
+\end{enumerate}
+\end{proof}
+
+% ============================================================================
+\section{Proof of Theorem~\texorpdfstring{\ref{thm:bounds}}{3}: Five Frontier Surges and Universal \texorpdfstring{$\frac{13}{48 q^2}$}{13/(48 q\^{}2)}}
+\label{sec:bounds}
+
+For each of the five open regimes in Theorem~\ref{thm:bounds}, fix $q \in \{3, 4, 5\}$, $d_0 \in \{2, 3\}$, target gap $\tau > 0$, global finite-$n$ stability threshold $\eta_0$ (Theorem~\ref{thm:quotient_l1}(B) for $q = 3$: $\eta_0 = \frac{206}{1000}$ at $d = 2$ and $\eta_0 = \frac{193}{1000}$ for $d \ge 3$; \cite[Theorem~1]{ErikssonF4Spectral2026} for $q = 4$ with $\eta_0 = \frac{249}{1000}$ and $q = 5, d \ge 3$ with $\eta_0 = \frac{330}{1000}$), cutoff $K_0$, and $t > 0$. By global stability, any $A \subseteq \F_q^n$ with $\lambda^*_q(n, d, 1, A) \ge p_1(n, d)$ and $\mu_{\mathrm{line}}(A) \ge (1 - \eta_0)\alpha^2$ is a codimension-$d$ affine subspace with $\lambda^*_q(n, d, 1, A) = p_1(n, d) \to c_q(d, 0) < \frac{q - 1}{q} - \tau$. Thus we may assume $\mu_{\mathrm{line}}(A) < (1 - \eta_0)\alpha^2$ and apply the cubic factorial-moment and Bernstein--Secant dual framework of~\cite[Theorem~1]{ErikssonCubic2026} across $\lambda := q^{d+1}\alpha = \E[|W \cap A|]$:
+\begin{enumerate}[label=\textnormal{(\arabic*)},leftmargin=1.8em,itemsep=2pt]
+  \item \emph{Low density ($\lambda < \lambda_{\min}$):} Markov's inequality gives $\lambda^*_q(n, d, 1, A) \le \lambda / q < \lambda_{\min}/q \le \frac{q-1}{q} - \tau$.
+  \item \emph{High density ($\lambda > q + t$, Subcase~2b):} With $a_q = s \cdot \min_{1 \le u \le q}\min(\mathrm{drop}_{\mathrm{free}}(q + u), \mathrm{drop}_{\mathrm{has}}(q + u))/u$, $u_{\mathrm{cut}} = \lfloor \mathrm{drop}_{\mathrm{jp}}(q, 2q)/a_q \rfloor \ge q$, $b_{\mathrm{cut}} = \mathrm{drop}_{\mathrm{jp}}(q, q + u_{\mathrm{cut}})$, and interior condition $a_q(t^2 + q + t) < 2 b_{\mathrm{cut}} t$, the tail bound $a_q t - \frac{a_q^2(t^2 + q + t)}{4 b_{\mathrm{cut}}} - \varepsilon_{q, d_0} > \tau$ passes across all five regimes with margins $1.1750\times$--$1.5286\times$ (Table~\ref{tab:certs}).
+  \item \emph{Intermediate density ($\lambda \in [\lambda_{\min}, q + t]$):} Partition $[\lambda_{\min}, q + t]$ into four or five contiguous subintervals ($21$ pieces total, Table~\ref{tab:certs}). Pointwise drop lower bounds combine:
+  \begin{itemize}[leftmargin=1.3em,itemsep=1pt]
+    \item Exact $\AG(3, 3)$ cap-set and has-line drops from~\cite[Theorem~2(B)]{ErikssonCubic2026} for $(q = 3, d = 2)$;
+    \item Exact $\AG(d{+}1, 3)$ drops $\mathrm{drop}_{\mathrm{free}}(6) \ge \frac{3}{8}$, $\mathrm{drop}_{\mathrm{free}}(7) \ge \frac{17}{40}$, and $\mathrm{drop}_{\mathrm{has}}(7) \ge \frac{47}{120}$ from Theorem~\ref{thm:proj_jbs_ag43}(B) for $(q = 3, d \ge 3)$;
+    \item The upgraded drop engine \texttt{dropC56} incorporating Universal Projected $r$-D JBS~\eqref{eq:proj_jbs} ($r = 1, \dots, d_0 + 1$) alongside Max-$2$-Plane $b_{\mathrm{on}}$ Caps, Projective Tangent-Collision Slices, Greedy-Matching JBS, and the four proved special-case caps from~\cite{ErikssonQ5D2_2026}.
+  \end{itemize}
+  All $21$ pieces satisfy every pointwise constraint $k \le K_0$, the universal cubic tail monotonicity condition for all $k \ge K_0 + 1$ (Lean~4 Theorem~14), and strictly positive degree-$3$ Bernstein coefficients $b_0, b_1, b_2, b_3 > 0$ (Lean~4 Theorems~13 and~15--19; independently cross-checked at $546$ exact rational sample points---$504$ interior plus $42$ endpoints---in \texttt{verify\_independent.py}).
+\end{enumerate}
+Finally, the exact endpoint identities $\frac{2}{3} - \frac{1}{21} = \frac{13}{21}$, $\frac{2}{3} - \frac{11}{360} = \frac{229}{360}$, $\frac{3}{4} - \frac{13}{768} = \frac{563}{768}$, $\frac{3}{4} - \frac{9}{416} = \frac{303}{416}$, and $\frac{4}{5} - \frac{31}{1000} = \frac{769}{1000}$, together with the $14$-fraction strict universal chain
+\[
+  \frac{1}{4} < \frac{4}{15} < \frac{13}{48} < \frac{11}{40} < \frac{1}{3} < \frac{9}{26} < \frac{3}{8} < \frac{2}{5} < \frac{3}{7} < \frac{13}{19} < \frac{3}{4} < \frac{31}{40} < \frac{4}{5} < \frac{6}{7}
+\]
+(Lean~4 Theorem~20), establish~\eqref{eq:q3d2}--\eqref{eq:universal_13_48} and complete the proof of Theorem~\ref{thm:bounds}.
+
+\begin{table}[t]
+\centering
+\scriptsize
+\caption{Complete $21$-piece Bernstein--Secant cubic dual certificates for all five open regimes of Theorem~\ref{thm:bounds} (exact rational parameters audited in Lean~4 Theorems~15--19 with axiom footprint \texttt{[propext]}; $c_2 = c_2^+ - c_2^-$, $\min b_i/\tau$ denotes $\min_{0 \le i \le 3}(b_i + \tau)/\tau > 1$).}
+\label{tab:certs}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lclcccccc@{}}
+\toprule
+Regime & Piece & $[\lambda_A, \lambda_B]$ & $c_0$ & $c_1$ & $c_2 = c_2^+ - c_2^-$ & $c_3^-$ & $\gamma$ & $\min b_i/\tau$ \\
+\midrule
+$q = 3, d = 2$ ($\frac{3}{7 q^2}$, $\mathbf{13/21}$) & P1 & $[13/7,\, 16/5]$ & $1333/2000$ & $-37/91$ & $+155/1638$ & $11/1638$ & $0$ & $1.2088\times$ \\
+$\tau = 1/21$, $\eta_0 = 206/1000$, $K_0 = 60$ & P2 & $[16/5,\, 19/5]$ & $1333/2000$ & $-37/91$ & $+155/1638$ & $11/1638$ & $0$ & $1.0016\times$ \\
+$t = 6$, $s = 1/5$, 2b $1.5286\times$ ($\mathbf{+14.3\%}$) & P3 & $[19/5,\, 21/5]$ & $3227/5000$ & $-1571/3965$ & $+764/8229$ & $40/6057$ & $0$ & $1.0012\times$ \\
+ & P4 & $[21/5,\, 9]$ & $-609/1250$ & $20/117$ & $-1/117$ & $0$ & $0$ & $1.7968\times$ \\
+\midrule
+$q = 3, d \ge 3$ ($\frac{11}{40 q^2}$, $\mathbf{229/360}$) & P1 & $[229/120,\, 16/5]$ & $1333/2000$ & $-71/210$ & $+597/10000$ & $5/1586$ & $0$ & $1.9316\times$ \\
+$\tau = 11/360$, $\eta_0 = 193/1000$, $K_0 = 80$ & P2 & $[16/5,\, 18/5]$ & $1333/2000$ & $-739/2025$ & $+550/7353$ & $35/7246$ & $0$ & $1.1218\times$ \\
+$t = 5/2$, $s = 3/10$, 2b $1.2549\times$ ($\mathbf{+10.0\%}$) & P3 & $[18/5,\, 19/5]$ & $3007/10000$ & $-737/3904$ & $+251/5456$ & $6/1913$ & $0$ & $1.0044\times$ \\
+ & P4 & $[19/5,\, 11/2]$ & $-3767/10000$ & $371/2700$ & $-55/7519$ & $0$ & $0$ & $1.3033\times$ \\
+\midrule
+$q = 4, d = 2$ ($\frac{13}{48 q^2}$, $\mathbf{563/768}$) & P1 & $[563/192,\, 21/5]$ & $3749/5000$ & $-233/924$ & $+283/8843$ & $7/6042$ & $1055/9637$ & $2.5050\times$ \\
+$\tau = 13/768$, $\eta_0 = 249/1000$, $K_0 = 100$ & P2 & $[21/5,\, 89/20]$ & $359/1000$ & $-841/9926$ & $+95/7478$ & $1/2248$ & $1589/9134$ & $1.2268\times$ \\
+$t = 13/10$, $s = 9/20$, 2b $1.1936\times$ ($\mathbf{+1.56\%}$) & P3 & $[89/20,\, 23/5]$ & $-163/10000$ & $855/49822$ & $+70/19867$ & $8/48983$ & $4758/46369$ & $1.0041\times$ \\
+ & P4 & $[23/5,\, 53/10]$ & $-893/2500$ & $3/32$ & $-5/2016$ & $0$ & $0$ & $1.3227\times$ \\
+\midrule
+$q = 4, d \ge 3$ ($\frac{9}{26 q^2}$, $\mathbf{303/416}$) & P1 & $[303/104,\, 21/5]$ & $743/1000$ & $-2036/8375$ & $+214/7225$ & $3/2897$ & $1013/9721$ & $2.2249\times$ \\
+$\tau = 9/416$, $\eta_0 = 249/1000$, $K_0 = 60$ & P2 & $[21/5,\, 89/20]$ & $3931/10000$ & $-753/7894$ & $+118/8731$ & $3/6247$ & $1163/7036$ & $1.2095\times$ \\
+$t = 6/5$, $s = 13/20$, 2b $1.2101\times$ ($\mathbf{+3.85\%}$) & P3 & $[89/20,\, 23/5]$ & $1839/50000$ & $-236/30797$ & $+164/27399$ & $7/27646$ & $1693/22617$ & $1.0020\times$ \\
+ & P4 & $[23/5,\, 24/5]$ & $-14211/50000$ & $2091/27896$ & $-63/41809$ & $1/50000$ & $0$ & $1.2022\times$ \\
+ & P5 & $[24/5,\, 26/5]$ & $-117/400$ & $31/397$ & $-17/8929$ & $0$ & $0$ & $1.7770\times$ \\
+\midrule
+$q = 5, d \ge 3$ ($\frac{31}{40 q^2}$, $\mathbf{769/1000}$) & P1 & $[769/200,\, 27/5]$ & $2139/10000$ & $-200/8947$ & $+15/4894$ & $1/10000$ & $1501/9376$ & $1.1465\times$ \\
+$\tau = 31/1000$, $\eta_0 = 330/1000$, $K_0 = 220$ & P2 & $[27/5,\, 113/20]$ & $10223/50000$ & $-910/47267$ & $+7/2557$ & $1/17799$ & $7273/45207$ & $1.0847\times$ \\
+$t = 8/5$, $s = 13/20$, 2b $1.1750\times$ ($\mathbf{+13.3\%}$) & P3 & $[113/20,\, 29/5]$ & $-2877/200000$ & $92/5101$ & $+131/142283$ & $5/177113$ & $15621/166540$ & $1.0003\times$ \\
+ & P4 & $[29/5,\, 33/5]$ & $-3011/10000$ & $539/8326$ & $-5/4182$ & $0$ & $0$ & $1.1018\times$ \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+% ============================================================================
+\section{Formal Verification in Zero-Dependency Lean~4.31.0}
+\label{sec:lean}
+
+\texttt{FiniteFieldAffineStatsQuotientJbsC56} is a zero-dependency Lean~4.31.0 library ($0$ Mathlib) formalizing all $20$ theorems in Table~\ref{tab:lean_audit} with zero \texttt{sorry}, zero warnings, zero \texttt{Classical.choice}, and zero \texttt{Lean.ofReduceBool}, audited via \texttt{\#print axioms} in \texttt{AuditAxioms.lean}. All finite-geometry and probabilistic reductions of Theorems~\ref{thm:quotient_l1}--\ref{thm:bounds} are proved in full in Sections~\ref{sec:quotient_l1}--\ref{sec:bounds}.
+
+Inside the kernel verifier \texttt{checkFullCertCubicC56}, the exact $\AG(d{+}1, 3)$ cliffs ($\frac{3}{8}$, $\frac{17}{40}$, $\frac{47}{120}$) transcribe 1:1 Theorems~10--12 proved inside the same Lean~4 kernel, the exact $\AG(3, 3)$ drops transcribe 1:1~\cite[Theorems~11--12]{ErikssonCubic2026}, and four proved special-case caps from~\cite{ErikssonQ5D2_2026} are encoded as named guards in \texttt{planarN1UbC54} and \texttt{dropC56}. Two independent AST-audited zero-float stdlib Python scripts, \texttt{verify\_zero\_float.py} and \texttt{verify\_independent.py}, cross-verify every computation. All artifacts are archived under the MIT license at:\\
+\url{https://github.com/lluiseriksson/affine-subspace-quotient-l1-proj-jbs-c56}.
+
+\begin{table}[t]
+\centering
+\scriptsize
+\caption{\texttt{FiniteFieldAffineStatsQuotientJbsC56} \texttt{\#print axioms} audit ($20$ Lean~4.31.0 theorems; \texttt{0 sorry}, \texttt{0 warnings}, \texttt{0 Classical.choice}, \texttt{0 Lean.ofReduceBool}).}
+\label{tab:lean_audit}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}cll@{}}
+\toprule
+\# & Audited Lean~4.31.0 Theorem & Exact Axiom Footprint \\
+\midrule
+1--4 & \texttt{BExpr.norm\_eval}, \texttt{bexpr\_nonneg\_of\_norm}, \texttt{norm\_evalR}, \texttt{bexpr\_nonneg\_of\_normR} & \texttt{[propext, Quot.sound]} \\
+5 & \texttt{thm1\_quotient\_l1\_bilinear\_splitting\_and\_convex\_ring} (any \texttt{OrderedCommRing R}) & \textbf{None (zero axioms)} \\
+6 & \texttt{thm1\_f3\_transverse\_second\_moment\_512\_exhaustive} ($512$ subsets + $\forall n \ge 3$ miss $\frac{2}{27}$) & \texttt{[propext]} \\
+7 & \texttt{thm1\_f3\_d2\_eta\_206\_quotient\_l1\_verified} ($\F_3^n, d = 2$: $\eta_0 = 206/1000 > 1/5$) & \textbf{None (zero axioms)} \\
+8 & \texttt{thm1\_f3\_d3\_eta\_193\_quotient\_l1\_verified} ($\F_3^n, d \ge 3$: $\eta_0 = 193/1000$) & \textbf{None (zero axioms)} \\
+9 & \texttt{thm2\_projected\_jbs\_4d\_and\_simplex\_lifting\_verified} (JBS $\frac{37}{155} > \frac{1}{5}$ + simplex lift) & \textbf{None (zero axioms)} \\
+10 & \texttt{thm2\_ag43\_free\_k6\_exact\_66\_verified} ($\AG(4, 3)$ $66$ extensions, $\max N_1 = 35 \Rightarrow \frac{3}{8}$) & \textbf{None (zero axioms)} \\
+11 & \texttt{thm2\_ag43\_free\_k7\_exact\_1995\_verified} ($\AG(4, 3)$ $1{,}995$ pairs, $\max N_1 = 29 \Rightarrow \frac{17}{40}$) & \textbf{None (zero axioms)} \\
+12 & \texttt{thm2\_ag53\_free\_k7\_and\_hasline\_k7\_exact\_verified} ($222$ $5$D + $75$ $4$D + $1$ $5$D $\Rightarrow \frac{47}{120}$) & \textbf{None (zero axioms)} \\
+13 & \texttt{thm3\_bernstein\_cubic\_basis\_identity\_ring} (any \texttt{OrderedCommRing R}) & \texttt{[propext, Quot.sound]} \\
+14 & \texttt{thm3\_cubic\_tail\_monotone\_universal\_int} ($\forall k \ge K_0 + 1$) & \texttt{[propext, Quot.sound]} \\
+15 & \texttt{thm3\_q3\_d2\_three\_sevenths\_verified} ($q = 3, d = 2$: $\frac{3}{7 q^2}$, $13/21$, $4$ pieces) & \texttt{[propext]} \\
+16 & \texttt{thm3\_q3\_d3\_eleven\_fortieths\_verified} ($q = 3, d \ge 3$: $\frac{11}{40 q^2}$, $229/360$, $4$ pieces) & \texttt{[propext]} \\
+17 & \texttt{thm3\_q4\_d2\_thirteen\_fortyeighths\_verified} ($q = 4, d = 2$: $\frac{13}{48 q^2}$, $563/768$, $4$ pieces) & \texttt{[propext]} \\
+18 & \texttt{thm3\_q4\_d3\_nine\_twentysixths\_verified} ($q = 4, d \ge 3$: $\frac{9}{26 q^2}$, $303/416$, $5$ pieces) & \texttt{[propext]} \\
+19 & \texttt{thm3\_q5\_d3\_thirtyone\_fortieths\_verified} ($q = 5, d \ge 3$: $\frac{31}{40 q^2}$, $769/1000$, $4$ pieces) & \texttt{[propext]} \\
+20 & \texttt{thm3\_universal\_thirteen\_fortyeighths\_and\_chain\_verified} ($14$-fraction chain) & \textbf{None (zero axioms)} \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\begin{remark}[Remaining Frontier]
+Across the five open regimes, Theorem~\ref{thm:bounds} now closes $64.29\%$ of the exact $c_3(2, 0) = \frac{16}{27}$ gap at $(q = 3, d = 2)$, $31.82\%$ of $c_3(3, 0)$ at $(q = 3, d \ge 3)$, $36.11\%$ of $c_4(2, 0)$ at $(q = 4, d = 2)$, $37.39\%$ of $c_4(3, 0)$ at $(q = 4, d \ge 3)$, and $81.27\%$ of $c_5(3, 0)$ ($96.88\%$ of $c_5(2, 0)$) at $(q = 5, d \ge 3)$, while lifting the zero-exception universal bound across all $q \ge 3, d \ge 2$ to $\frac{13}{48 q^2}$. Notably, $q = 3$ once again overtakes $q = 4$ across all $d \ge 2$, leaving $(q = 4, d = 2)$ as the sole bottleneck for the universal constant. Breaking the $\eta_0 = \frac{1}{4}$ stability ceiling on $\F_4^n$ together with exact $\AG(3, 4)$ cap-set cliffs and $\AG(4, 3)$ $k = 8, 9$ spectra are the immediate next targets toward $\frac{3}{10 q^2}$ universally and exactness at $(q = 5, d \ge 3)$.
+\end{remark}
+
+{\raggedright
+\begin{thebibliography}{99}
+\bibitem{Bose1947}
+R.~C. Bose,
+\emph{Mathematical theory of the symmetrical factorial design},
+Sankhy\=a \textbf{8} (1947), 107--166.
+
+\bibitem{BoseBurton1966}
+R.~C. Bose and R.~C. Burton,
+\emph{A characterization of flat spaces in a finite geometry and the uniqueness of the Hamming and the MacDonald codes},
+J.~Combin.\ Theory \textbf{1} (1966), 96--104.
+
+\bibitem{BrouwerSchrijver1978}
+A.~E. Brouwer and A.~Schrijver,
+\emph{The blocking number of an affine space},
+J.~Combin.\ Theory Ser.~A \textbf{24} (1978), 251--253.
+
+\bibitem{Jamison1977}
+R.~E. Jamison,
+\emph{Covering finite fields with cosets of subspaces},
+J.~Combin.\ Theory Ser.~A \textbf{22} (1977), 253--266.
+
+\bibitem{PaleyZygmund1932}
+R.~E.~A.~C. Paley and A.~Zygmund,
+\emph{A note on analytic functions in the unit circle},
+Proc.\ Cambridge Philos.\ Soc.\ \textbf{28} (1932), 266--272.
+
+\bibitem{ErikssonCoprime2026}
+L.~Eriksson,
+\emph{The Coprime Affine-Subspace $1$-Hitting Barrier in $\F_q^n$, Sharp Ternary Asymptotics $\lambda^*_3(d, 1) \le 809/1250$, and Exact Uniqueness in $\F_q^2$},
+AIRR.SCIENCE \texttt{ARR-2026-681SBF3WQX9MTSW6} (2026).
+
+\bibitem{ErikssonExact2026}
+L.~Eriksson,
+\emph{Exact Determination of the Affine-Subspace $1$-Hitting Threshold $\lambda^*_q(d, 1) = \prod_{i=1}^d (1 - q^{-i})$ for Large Finite Fields and Universal $\Theta(q^{-2})$ Breaking of the Bose--Burton Ceiling},
+AIRR.SCIENCE \texttt{ARR-2026-12NAJK3WHW9HJVBS} (2026).
+
+\bibitem{ErikssonSharp2026}
+L.~Eriksson,
+\emph{Sharp Quantitative $L^1$ Stability of the Affine-Subspace $1$-Hitting Problem, $65\times$ Reduction of the Exact Threshold $q_0$, and Unconditional $\Theta(q^{-2})$ Breaking of the Bose--Burton Ceiling Across All Prime Powers $q \ge 3$},
+AIRR.SCIENCE \texttt{ARR-2026-77AHEGFZCG81ZB5M} (2026).
+
+\bibitem{ErikssonClosure2026}
+L.~Eriksson,
+\emph{Elementary Affine-Line Closure Rigidity in $\F_q^n$, Exact Determination $\lambda^*_q(d, 1) = c_q(d, 0)$ Down to $q \ge 157$, $O(1)$-Constant Universal $\Theta(q^{-2})$ Breaking, and Conic Freiman--Kneser Structure},
+AIRR.SCIENCE \texttt{ARR-2026-6XG0C8JXNX9C18EY} (2026).
+
+\bibitem{ErikssonConic2026}
+L.~Eriksson,
+\emph{$\Omega(q)$ Conic Doubling in $\F_q^3$, Symmetric Ternary Affine-Line Closure Rigidity, Non-Square Hyperplane-Cliff Amplification, and Exact Determination $\lambda^*_q(d, 1) = c_q(d, 0)$ Across $20$ New Prime Powers Down to $q = 37$},
+AIRR.SCIENCE \texttt{ARR-2026-27NJFP2FZX8MTAGP} (2026).
+
+\bibitem{ErikssonFactor1_2026}
+L.~Eriksson,
+\emph{Sharp Factor-$1$ Affine-Line Spectral Gaps Across All Prime Powers $q \ge 3$, $\frac{3}{16}$-Closure Rigidity, Exact Determination $\lambda^*_q(d, 1) = c_q(d, 0)$ Across $15$ New Prime Powers Down to $q = 17$, and Sharpened Universal $O(1)$-Constant $\Theta(q^{-2})$ Breaking},
+AIRR.SCIENCE \texttt{ARR-2026-1NTM6KM2NK81S8VE} (2026).
+
+\bibitem{ErikssonQ13_2026}
+L.~Eriksson,
+\emph{Anchor Hamming-Metric Closure Rigidity up to $3\sqrt{3} - 5$, Planar--Nonplanar Jamison--Brouwer--Schrijver and Max-$2$-Plane Non-Line Cliffs, and Exact Determination $\lambda^*_q(d, 1) = c_q(d, 0)$ for All Prime Powers $q \ge 13$},
+AIRR.SCIENCE \texttt{ARR-2026-60ET47YATR841AN6} (2026).
+
+\bibitem{ErikssonQ9_2026}
+L.~Eriksson,
+\emph{Translation Midpoint Spectral Gaps, Companion-Subgroup $\frac{2}{9}$-Closure Rigidity Across All Odd Prime Powers, and Exact Determination $\lambda^*_q(d, 1) = c_q(d, 0)$ for All Prime Powers $q \ge 9$},
+AIRR.SCIENCE \texttt{ARR-2026-6D008BRN068VKAK4} (2026).
+
+\bibitem{ErikssonQ8_2026}
+L.~Eriksson,
+\emph{Cyclic Dilation-Chain $\frac{2}{9}$-Closure Rigidity Across All Prime Powers $q \ge 3$, Integer $d$-Flat Moment and Projected Jamison--Brouwer--Schrijver Cliffs, and Exact Determination $\lambda^*_q(d, 1) = c_q(d, 0)$ for All Prime Powers $q \ge 8$},
+AIRR.SCIENCE \texttt{ARR-2026-24QCX4CTBC8YFR2Z} (2026).
+
+\bibitem{ErikssonQ7_2026}
+L.~Eriksson,
+\emph{Sub-Unit Translation Spectral Gaps via $2$D Column-Profile Cauchy--Schwarz, Additive-Energy and $3$-Bucket Coset Stability Beyond $\frac{1}{4}$, and Exact Determination $\lambda^*_q(d, 1) = c_q(d, 0)$ for All Prime Powers $q \ge 7$},
+AIRR.SCIENCE \texttt{ARR-2026-15RDBS4NMR8XE9M1} (2026).
+
+\bibitem{ErikssonQ45_2026}
+L.~Eriksson,
+\emph{Exact Sharp Translation Spectral Constant $C_5 = 5/8$ on $\F_5^n$, Zero-Square-Root $\eta_0 = 3/10$ Stability, Full $2/9$-Ceiling $\F_4^n$ Stability, Fano \& Greedy-Matching JBS Cliffs, Breaking $1/(2 q^2)$ for All $q \ge 5$, and Universal $1/(7 q^2)$ Across All $q \ge 3, d \ge 2$},
+AIRR.SCIENCE \texttt{ARR-2026-0WQC52FR208JB90S} (2026).
+
+\bibitem{ErikssonQ5D2_2026}
+L.~Eriksson,
+\emph{Exact Determination of $\lambda^*_5(2, 1) = 96/125$ via $K$-Coset Transverse Pair-Hit \& Cantelli--$H(v)$ Stability at $\eta_0 = 328/1000$, Hesse Non-Embeddability, Projective Tangent-Collision Slices, $2$-Parallel-Plane $(t, z)$-Duals, Breaking $2/(3 q^2)$ for All $q \ge 5$, and Universal $1/(6 q^2)$ Across All $q \ge 3, d \ge 2$},
+AIRR.SCIENCE \texttt{ARR-2026-3B4WPVV1XE93A81S} (2026).
+
+\bibitem{ErikssonF4Spectral2026}
+L.~Eriksson,
+\emph{First Sub-Unit Translation Spectral Constant on a Non-Prime Field ($\bar{C}_4 = 8/9$ on $\F_4^n$), Zero-Exception $\bar{C}_5 = 5/8$, $1$-Line Matching Pair-Hit Stability to $\eta_0 = 249/1000$ \& $330/1000$, Max-$2$-Plane Cliffs, Breaking $1/(5 q^2)$ \& $1/(4 q^2)$ for All $q \ge 4$, and Universal $7/(40 q^2)$ Across All $q \ge 3, d \ge 2$},
+AIRR.SCIENCE \texttt{ARR-2026-5WVW1BC9AM9QRTZS} (2026).
+
+\bibitem{ErikssonCubic2026}
+L.~Eriksson,
+\emph{Universal Cubic Factorial-Moment Inequality, Bernstein--Secant Dual Certificates, Global Finite-$n$ Stability on $\F_3^n$, Exact $\AG(3, 3)$ Cap-Set \& Has-Line Spectrum, Breaking $\frac{1}{3 q^2}$ for All $q \ge 4$ ($d \ge 3$), $\frac{3}{8 q^2}$ at $(q = 3, d = 2)$, and the Universal Quarter-Barrier $\frac{1}{4 q^2}$ Across All $q \ge 3, d \ge 2$},
+AIRR.SCIENCE \texttt{ARR-2026-0G0VDWMF4H96S9G5} (2026).
+\end{thebibliography}
+}
+
+\end{document}
